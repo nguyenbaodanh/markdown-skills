@@ -24,8 +24,11 @@ markdown-skills/
 │   └── code.md                        # Luồng /code (Worker — thực thi & báo cáo 4 mục)
 ├── presets/
 │   └── unslop-chart.template.md       # Mẫu .unslop-anything/chart.md cho từng dự án
-└── scripts/
-    └── audit-starter-hygiene.mjs      # Script kiểm toán nhanh 0 dependency (Laws #1, #2, #5, #11)
+├── skills-sources.json                # Bảng nguồn upstream chính chủ + SHA kiểm soát phiên bản
+├── scripts/
+│   ├── audit-starter-hygiene.mjs      # Script kiểm toán nhanh 0 dependency (Laws #1, #2, #5, #11)
+│   ├── sync-upstream.mjs              # Quét & đồng bộ upstream kèm bộ lọc chống prompt-injection (fail-closed)
+│   └── update-skills.mjs              # Lệnh 1 dòng cập nhật skills trong dự án (giữ nguyên AGENTS.md)
 ```
 
 ## 2. Cài đặt 1 lệnh cho dự án mới
@@ -49,18 +52,26 @@ git clone --depth 1 https://github.com/nguyenbaodanh/markdown-skills.git
 .\markdown-skills\install.ps1 -Target .\my-new-app -Name "My New App"
 ```
 
-## 3. Tự động áp dụng cho MỌI dự án mới trên Antigravity
+## 3. Tự động áp dụng & cập nhật 2 chiều (0 tốn GitHub Actions)
 
-- **Trên Antigravity Cloud / Remote:** Cài skill `markdown-skills-governance` (nội dung tại `skills/project-governance/SKILL.md`) vào tài khoản Antigravity của bạn. Mọi hội thoại/dự án mới sẽ tự nhận diện và tự bootstrap bộ quy tắc từ kho này.
-- **Trên Antigravity Desktop / Local IDE (`~/.gemini/config/`):** Chạy 1 lần duy nhất để áp dụng toàn cục cho mọi thư mục trên máy:
+### Chiều 1: `markdown-skills@main` → Dự án & Antigravity
+- **Dự án đã cài sẵn:** Chạy `node scripts/update-skills.mjs` (hoặc `install.sh --update-skills` / `install.ps1 -UpdateSkills`) để làm mới `.agents/skills/**`, `.agents/workflows/**` và `scripts/` mà **giữ nguyên `AGENTS.md` / `HANDOFF.md`** riêng của dự án.
+- **Antigravity Cloud:** Lịch chạy tự động hàng tuần (Antigravity Scheduled Trigger) tự đối chiếu `nguyenbaodanh/markdown-skills@main` và gọi `update_skill` đồng bộ lên tài khoản Antigravity.
+- **Antigravity Desktop / Local IDE (`~/.gemini/config/`):**
   ```bash
-  # macOS / Linux
   curl -fsSL https://raw.githubusercontent.com/nguyenbaodanh/markdown-skills/main/install.sh | bash -s -- --global
   ```
-  ```powershell
-  # Windows PowerShell
-  .\install.ps1 -Global
+
+### Chiều 2: Repo gốc upstream (`erkamyaman/unslop-anything`, `Leonxlnx/taste-skill`) → `markdown-skills`
+- Kiểm tra an toàn bản mới (không ghi đè, chặn prompt-injection/lệnh shell nguy hiểm):
+  ```bash
+  node scripts/sync-upstream.mjs --check
   ```
+- Áp dụng vào nhánh PR để duyệt trước khi merge vào `main`:
+  ```bash
+  node scripts/sync-upstream.mjs --apply
+  ```
+- Lịch chạy tự động hàng tuần trên Antigravity tự quét upstream và **chỉ mở Pull Request** (không bao giờ auto-merge mù thay đổi từ bên thứ 3 vào `main`).
 
 ## 4. Kiểm tra nhanh sau khi cài vào dự án
 

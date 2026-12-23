@@ -11,6 +11,7 @@ REPO_URL="${MARKDOWN_SKILLS_REPO_URL:-https://github.com/nguyenbaodanh/markdown-
 TARGET_DIR="$(pwd)"
 PROJECT_NAME=""
 INSTALL_GLOBAL=0
+UPDATE_SKILLS_ONLY=0
 FORCE_OVERWRITE=0
 
 while [[ $# -gt 0 ]]; do
@@ -27,6 +28,10 @@ while [[ $# -gt 0 ]]; do
       INSTALL_GLOBAL=1
       shift
       ;;
+    --update-skills)
+      UPDATE_SKILLS_ONLY=1
+      shift
+      ;;
     --force)
       FORCE_OVERWRITE=1
       shift
@@ -34,10 +39,11 @@ while [[ $# -gt 0 ]]; do
     -h|--help)
       cat <<'EOF'
 Usage: install.sh [options]
-  --target <dir>   Target project directory (default: current working directory)
-  --name <name>    Project display name replacing {{PROJECT_NAME}} (default: folder basename)
-  --global         Also install global Antigravity rules & skills into ~/.gemini/config/
-  --force          Overwrite existing AGENTS.md / GEMINI.md / HANDOFF.md if already present
+  --target <dir>    Target project directory (default: current working directory)
+  --name <name>     Project display name replacing {{PROJECT_NAME}} (default: folder basename)
+  --global          Install/update global Antigravity rules & skills into ~/.gemini/config/
+  --update-skills   Refresh only .agents/skills, .agents/workflows, and scripts (keep AGENTS.md/HANDOFF.md)
+  --force           Overwrite existing AGENTS.md / GEMINI.md / HANDOFF.md if already present
 EOF
       exit 0
       ;;
@@ -99,10 +105,12 @@ if [[ "$INSTALL_GLOBAL" -eq 1 ]]; then
   GLOBAL_DIR="${HOME}/.gemini/config"
   echo "[markdown-skills] Installing Antigravity global config into $GLOBAL_DIR ..."
   mkdir -p "$GLOBAL_DIR/skills" "$GLOBAL_DIR/rules"
-  copy_template "$SOURCE_DIR/rules/AGENTS.template.md" "$GLOBAL_DIR/AGENTS.md" "Global Workspace Default"
-  copy_template "$SOURCE_DIR/rules/GEMINI.template.md" "$GLOBAL_DIR/GEMINI.md" "Global Workspace Default"
-  copy_file "$SOURCE_DIR/rules/SECURITY_COMPLIANCE.md" "$GLOBAL_DIR/rules/SECURITY_COMPLIANCE.md"
-  copy_file "$SOURCE_DIR/rules/UI_UX_DESIGN_SYSTEM.md" "$GLOBAL_DIR/rules/UI_UX_DESIGN_SYSTEM.md"
+  if [[ "$UPDATE_SKILLS_ONLY" -ne 1 ]]; then
+    copy_template "$SOURCE_DIR/rules/AGENTS.template.md" "$GLOBAL_DIR/AGENTS.md" "Global Workspace Default"
+    copy_template "$SOURCE_DIR/rules/GEMINI.template.md" "$GLOBAL_DIR/GEMINI.md" "Global Workspace Default"
+    copy_file "$SOURCE_DIR/rules/SECURITY_COMPLIANCE.md" "$GLOBAL_DIR/rules/SECURITY_COMPLIANCE.md"
+    copy_file "$SOURCE_DIR/rules/UI_UX_DESIGN_SYSTEM.md" "$GLOBAL_DIR/rules/UI_UX_DESIGN_SYSTEM.md"
+  fi
   for skill in n3on taste-skill unslop-anything project-governance; do
     copy_file "$SOURCE_DIR/skills/$skill/SKILL.md" "$GLOBAL_DIR/skills/$skill/SKILL.md"
   done
@@ -116,15 +124,17 @@ if [[ -z "$PROJECT_NAME" ]]; then
   PROJECT_NAME="$(basename "$TARGET_DIR")"
 fi
 
-echo "[markdown-skills] Installing governance & skills into $TARGET_DIR (project: $PROJECT_NAME) ..."
-
-copy_template "$SOURCE_DIR/rules/AGENTS.template.md" "$TARGET_DIR/AGENTS.md" "$PROJECT_NAME"
-copy_template "$SOURCE_DIR/rules/GEMINI.template.md" "$TARGET_DIR/GEMINI.md" "$PROJECT_NAME"
-copy_template "$SOURCE_DIR/rules/HANDOFF.template.md" "$TARGET_DIR/HANDOFF.md" "$PROJECT_NAME"
-copy_template "$SOURCE_DIR/presets/unslop-chart.template.md" "$TARGET_DIR/.unslop-anything/chart.md" "$PROJECT_NAME"
-
-copy_file "$SOURCE_DIR/rules/SECURITY_COMPLIANCE.md" "$TARGET_DIR/SECURITY_COMPLIANCE.md"
-copy_file "$SOURCE_DIR/rules/UI_UX_DESIGN_SYSTEM.md" "$TARGET_DIR/UI_UX_DESIGN_SYSTEM.md"
+if [[ "$UPDATE_SKILLS_ONLY" -eq 1 ]]; then
+  echo "[markdown-skills] Updating skills & workflows in $TARGET_DIR (preserving AGENTS.md/HANDOFF.md) ..."
+else
+  echo "[markdown-skills] Installing governance & skills into $TARGET_DIR (project: $PROJECT_NAME) ..."
+  copy_template "$SOURCE_DIR/rules/AGENTS.template.md" "$TARGET_DIR/AGENTS.md" "$PROJECT_NAME"
+  copy_template "$SOURCE_DIR/rules/GEMINI.template.md" "$TARGET_DIR/GEMINI.md" "$PROJECT_NAME"
+  copy_template "$SOURCE_DIR/rules/HANDOFF.template.md" "$TARGET_DIR/HANDOFF.md" "$PROJECT_NAME"
+  copy_template "$SOURCE_DIR/presets/unslop-chart.template.md" "$TARGET_DIR/.unslop-anything/chart.md" "$PROJECT_NAME"
+  copy_file "$SOURCE_DIR/rules/SECURITY_COMPLIANCE.md" "$TARGET_DIR/SECURITY_COMPLIANCE.md"
+  copy_file "$SOURCE_DIR/rules/UI_UX_DESIGN_SYSTEM.md" "$TARGET_DIR/UI_UX_DESIGN_SYSTEM.md"
+fi
 
 for skill in n3on taste-skill unslop-anything project-governance; do
   copy_file "$SOURCE_DIR/skills/$skill/SKILL.md" "$TARGET_DIR/.agents/skills/$skill/SKILL.md"
@@ -133,9 +143,11 @@ done
 copy_file "$SOURCE_DIR/workflows/plan.md" "$TARGET_DIR/.agents/workflows/plan.md"
 copy_file "$SOURCE_DIR/workflows/code.md" "$TARGET_DIR/.agents/workflows/code.md"
 copy_file "$SOURCE_DIR/scripts/audit-starter-hygiene.mjs" "$TARGET_DIR/scripts/audit-starter-hygiene.mjs"
-chmod +x "$TARGET_DIR/scripts/audit-starter-hygiene.mjs"
+copy_file "$SOURCE_DIR/scripts/update-skills.mjs" "$TARGET_DIR/scripts/update-skills.mjs"
+chmod +x "$TARGET_DIR/scripts/audit-starter-hygiene.mjs" "$TARGET_DIR/scripts/update-skills.mjs"
 
 echo ""
 echo "[markdown-skills] Done! Next steps:"
 echo "  1. Run starter hygiene check: node scripts/audit-starter-hygiene.mjs"
-echo "  2. Run UI slop check:         npx unslop-anything@4.0.0 detect --fail-on noticeable src/"
+echo "  2. Update skills anytime:     node scripts/update-skills.mjs"
+echo "  3. Run UI slop check:         npx unslop-anything@4.0.0 detect --fail-on noticeable src/"

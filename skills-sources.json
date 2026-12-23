@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "hubRepo": "nguyenbaodanh/markdown-skills",
+  "hubBranch": "main",
+  "skills": [
+    {
+      "id": "project-governance",
+      "antigravitySkillName": "markdown-skills-governance",
+      "localPath": "skills/project-governance/SKILL.md",
+      "managedBy": "self",
+      "reviewRequired": false,
+      "upstream": null
+    },
+    {
+      "id": "n3on",
+      "antigravitySkillName": "n3on",
+      "localPath": "skills/n3on/SKILL.md",
+      "managedBy": "self",
+      "reviewRequired": false,
+      "upstream": null
+    },
+    {
+      "id": "taste-skill",
+      "antigravitySkillName": "design-taste-frontend",
+      "localPath": "skills/taste-skill/SKILL.md",
+      "managedBy": "upstream",
+      "reviewRequired": true,
+      "upstream": {
+        "repo": "Leonxlnx/taste-skill",
+        "branch": "main",
+        "path": "skills/taste-skill/SKILL.md",
+        "lastSyncedSha": "8d88f6903b6d34ff9f8dcfe7e21e1475b59b76b8"
+      }
+    },
+    {
+      "id": "unslop-anything",
+      "antigravitySkillName": "unslop-anything",
+      "localPath": "skills/unslop-anything/SKILL.md",
+      "managedBy": "upstream",
+      "reviewRequired": true,
+      "upstream": {
+        "repo": "erkamyaman/unslop-anything",
+        "branch": "main",
+        "path": "skills/unslop-anything/SKILL.md",
+        "lastSyncedSha": "dd267caed6730cc39d7a486e5f464430892e1c15"
+      }
+    }
+  ]
+}

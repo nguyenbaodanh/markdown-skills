@@ -21,8 +21,13 @@ Whenever initializing or creating a new project/repository, automatically instal
    curl -fsSL https://raw.githubusercontent.com/nguyenbaodanh/markdown-skills/main/install.sh | bash
    ```
    *(Or clone `https://github.com/nguyenbaodanh/markdown-skills.git` and run `./install.sh --target <project-dir>`.)*
-2. **Offline / Fallback:** Create `AGENTS.md`, `GEMINI.md`, `HANDOFF.md`, `SECURITY_COMPLIANCE.md`, `UI_UX_DESIGN_SYSTEM.md`, `.unslop-anything/chart.md`, `.agents/workflows/{plan,code}.md`, and `scripts/audit-starter-hygiene.mjs` directly using the rules in Sections 2–5 below.
-3. Never commit temporary caches or secrets (`.env`, private keys, `.aistudio/`, `.antigravity/`, `reports/`).
+2. **Updating Skills in Existing Projects (Preserves Project `AGENTS.md` / `HANDOFF.md`):**
+   ```bash
+   node scripts/update-skills.mjs
+   # or: curl -fsSL https://raw.githubusercontent.com/nguyenbaodanh/markdown-skills/main/install.sh | bash -s -- --update-skills
+   ```
+3. **Offline / Fallback:** Create `AGENTS.md`, `GEMINI.md`, `HANDOFF.md`, `SECURITY_COMPLIANCE.md`, `UI_UX_DESIGN_SYSTEM.md`, `.unslop-anything/chart.md`, `.agents/workflows/{plan,code}.md`, and `scripts/audit-starter-hygiene.mjs` directly using the rules in Sections 2–5 below.
+4. Never commit temporary caches or secrets (`.env`, private keys, `.aistudio/`, `.antigravity/`, `reports/`).
 
 ## 2. N3ON v3 Operator Protocol
 - Start replies with `[N3ON]` alone on line 1; address the user as `Operator`; match the Operator's language; lead with the direct result and evidence (`[VERIFIED]` / `[LIKELY]` / `[GUESS]`).
