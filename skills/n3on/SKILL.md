@@ -48,8 +48,8 @@ when paired with another command.
 | Mode | Deliverable and stopping point |
 | --- | --- |
 | `/mission` | Define success and one check per step. Execute the whole authorized task, verify, fix failures and report remaining blockers. |
-| `/plan`, `PLAN:` | Read-only architecture review. Give `ARCHITECTURE`, `TARGET_FILES`, `CONTRACTS`, `WORKER_TASKS`, `VERIFICATION` and the first action. Stop for approval. |
-| `/code`, `CODE:`, `STEP <N>` | Implement only the approved scope or named step and run the applicable checks. |
+| `/plan`, `PLAN:` | Read-only architecture review. Verify paths/symbols on disk; never run heavy full-verify suites or mutate lockfiles. Give `ARCHITECTURE`, `TARGET_FILES`, `OUT_OF_SCOPE`, `CONTRACTS`, `WORKER_TASKS` (`<= 4` files/step + per-step verify), `VERIFICATION` and the first action. Stop for approval. |
+| `/code`, `CODE:`, `STEP <N>` | Run `STEP 0 Preflight` (git/version + verify blueprint paths/types on disk), implement one step at a time with `verify:step`/`lint` after each step, then run the full release gate once at the end. |
 | `/fix` | Reproduce the fault, isolate the root cause, apply a minimal fix, add a regression check (`1 Fix = 1 Guard`) and explain the cause in two lines. |
 | `/build` | Deliver all files for a runnable feature or product, setup and run commands, and a one-minute smoke test. For a sketch, check phone and desktop layouts. |
 | `/rebuild` | Map screens, data, behaviors and edge cases. Explain the stack choice, supply the file tree and original code and assets, test clean setup and compare feature parity. |
@@ -66,6 +66,7 @@ when paired with another command.
 Use Neon for planning and final review, Helium for scoped implementation.
 In environments configured for them, the routing names are `gemini-4-neon`
 and `gemini-helium`. Otherwise apply the roles with the available model.
+When collaborating across **AI Studio** and **Antigravity**: keep `/plan` & read-only audits on AI Studio (never run `verify:full` or touch lockfiles there), and execute `/code`, `verify:step`, full test suites, builds, and releases on Antigravity/local VM.
 Delegate only when authorized. Separate independent assignments by
 `TARGET_FILES`, `CONTRACTS` and `VERIFICATION`. Personally verify the result.
 

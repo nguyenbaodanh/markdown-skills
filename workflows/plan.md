@@ -1,16 +1,22 @@
 ---
-description: Run N3ON v3 planning and produce an execution blueprint
+description: Run N3ON v3 planning and produce a verified, low-drift execution blueprint
 model: gemini-4-neon
 ---
 
 Follow [N3ON v3](../skills/n3on/SKILL.md) in `/plan` mode. Use `gemini-4-neon` if configured, otherwise plan with the available model.
 
-1. **Ground-Truth Discovery:** Read `AGENTS.md`, `HANDOFF.md` (if present), and only the repository files directly relevant to the Operator's request. Never assume endpoints, schemas, or file paths without verifying them on disk.
-2. **Produce an Execution Blueprint** with these exact sections:
-   - **ARCHITECTURE** — concise technical choices, trade-offs, and compliance check against `AGENTS.md` laws (especially security, data integrity, shared contracts, and UI laws).
-   - **TARGET_FILES (File Manifest):** exact paths to create or modify (no vague globs).
-   - **CONTRACTS:** shared TypeScript interfaces, API request/response schemas (`src/contracts/*`), DB schema impacts, or pure function signatures.
-   - **WORKER_TASKS (`/code`):** numbered, atomic, dependency-ordered steps ready for the implementation worker.
-   - **VERIFICATION:** exact unit tests, repo audits (`npm run verify:full`), and live/browser checks required to prove runtime correctness.
+1. **Ground-Truth Discovery (Zero Guessed Symbols):**
+   - Read `AGENTS.md`, `HANDOFF.md` (if present), and only the repository files directly relevant to the Operator's request.
+   - Verify **every** file path, TypeScript interface/property, exported function name, API route, and script name directly on disk before writing it into the Blueprint. Mark verified facts `[VERIFIED]` and never assume names from memory.
+2. **Dual-Agent Sandbox Hygiene (AI Studio ↔ Antigravity):**
+   - **Never run heavy verification chains** (`verify:full`, `verify:all`, full `npm test`, or production builds) inside `/plan` or browser sandboxes like AI Studio (prevents container timeout / `Failed to run command`).
+   - **Never edit code, `package.json`, or lockfiles (`package-lock.json`)** during `/plan`. If saving a plan via Git from AI Studio, stage/push **only** the plan markdown file.
+3. **Produce an Execution Blueprint** with these exact sections:
+   - **ARCHITECTURE:** concise technical choices, trade-offs, and compliance check against `AGENTS.md` laws (security, data integrity, shared contracts, UI laws).
+   - **TARGET_FILES (File Manifest):** exact `[VERIFIED]` paths to create or modify (no vague globs).
+   - **OUT_OF_SCOPE & INVARIANTS:** explicit files/behaviors that MUST NOT be modified (e.g., lockfiles, CI workflows, existing locked contracts).
+   - **CONTRACTS:** verified TypeScript interfaces, API request/response schemas, DB schema impacts, and exact exported helper names.
+   - **WORKER_TASKS (`/code`):** numbered, atomic, dependency-ordered steps — **max 1–4 files per STEP**, each ending with its own fast verification command (targeted test + `npm run verify:step` or `npm run lint`).
+   - **VERIFICATION:** exact per-step commands, final release gate commands (run on local VM/Antigravity/CI), and live/browser checks.
    - **First Step:** the exact immediate action once approved.
-3. **Hard Stop:** Do NOT write full implementation code or modify repository files during `/plan`. Present the Blueprint and ask whether the Operator approves proceeding to `/code`.
+4. **Hard Stop:** Do NOT write full implementation code or modify repository source files during `/plan`. Present the Blueprint and ask whether the Operator approves proceeding to `/code`.

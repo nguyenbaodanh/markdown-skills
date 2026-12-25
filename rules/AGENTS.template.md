@@ -12,6 +12,9 @@
 - **Phạm vi & Quyền Git:** Giữ đúng phạm vi, sửa gọn không chừa `TODO`/`...`/stub. Chỉ commit, push, tạo PR hoặc triển khai khi `Operator` cho phép thao tác tương ứng; quyền commit không bao gồm `git push`; chỉ push thẳng lên `main` khi được chỉ định rõ.
 - **Chống phình kho mã nguồn từ Skills cài thêm:** Chỉ theo dõi `.agents/workflows/**` và các `SKILL.md` cốt lõi (`n3on`, `taste-skill`, `unslop-anything`, `project-governance`); không commit tài nguyên tạm (`.aistudio/`, `.antigravity/`, `reports/`, cache build).
 - **Bàn giao liên tài khoản:** Lưu kế hoạch dở vào `HANDOFF.md` (tuyệt đối không ghi secret/token).
+- **Phối hợp 2 công cụ (AI Studio `/plan` ↔ Antigravity `/code`):**
+  - *AI Studio (Architect / Read-Only):* chỉ phân tích, kiểm chứng symbol/path trực tiếp trên disk (`[VERIFIED]`), xuất Blueprint có `OUT_OF_SCOPE` và mỗi STEP `≤ 4` tệp; **cấm chạy `verify:full`/`verify:all`/build nặng** trong sandbox web và **cấm commit lockfile (`package-lock.json`)**.
+  - *Antigravity (Worker / Release VM):* bắt buộc chạy **`STEP 0 Preflight`** (kiểm tra git/version + đối chiếu 100% path/type/export của Blueprint với code thật) trước khi sửa mã, chạy cổng nhanh (`npm run verify:step` hoặc `npm run lint`) đạt exit `0` sau **mỗi STEP**, và chạy full release gate 1 lần sau STEP cuối.
 - **Báo cáo 4 mục sau mỗi đợt sửa:**
   1. Tệp đã tạo/sửa;
   2. Build & Type-check (lệnh + exit code);
