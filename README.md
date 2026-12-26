@@ -16,6 +16,7 @@ markdown-skills/
 │   └── HANDOFF.template.md            # Mẫu bàn giao liên phiên (0 secret)
 ├── skills/
 │   ├── project-governance/SKILL.md    # Skill tổng tự động áp dụng & bootstrap dự án mới trên Antigravity
+│   ├── agents-md/SKILL.md             # Chuẩn mở agentsmd/agents.md (root + nested closest-file-wins)
 │   ├── n3on/SKILL.md                  # Giao thức N3ON v3 (/plan, /code, /fix, /audit, báo cáo 4 mục)
 │   ├── taste-skill/SKILL.md           # Taste Skill v2.6
 │   └── unslop-anything/SKILL.md       # Unslop-Anything v4.0

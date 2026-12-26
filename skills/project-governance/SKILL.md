@@ -28,6 +28,9 @@ Whenever initializing or creating a new project/repository, automatically instal
    ```
 3. **Offline / Fallback:** Create `AGENTS.md`, `GEMINI.md`, `HANDOFF.md`, `SECURITY_COMPLIANCE.md`, `UI_UX_DESIGN_SYSTEM.md`, `.unslop-anything/chart.md`, `.agents/workflows/{plan,code}.md`, and `scripts/audit-starter-hygiene.mjs` directly using the rules in Sections 2–5 below.
 4. Never commit temporary caches or secrets (`.env`, private keys, `.aistudio/`, `.antigravity/`, `reports/`).
+- **Thin-Barrel & Nested `AGENTS.md` (Open `agentsmd/agents.md` standard):** When a repo has distinct sub-domains (`src/db/`, `src/server/`, `src/engines/`, `packages/*`), place concise nested `AGENTS.md` files (closest-file-wins) rather than bloating root `AGENTS.md`. Refactor oversized data/route files into thin barrel re-exports backed by focused domain modules + export-parity guard tests.
+- **Multi-tool SSOT:** Keep `AGENTS.md` as the single source of truth; make `GEMINI.md` or `CLAUDE.md` thin pointers referencing `AGENTS.md`.
+- **Dynamic Theme Tokens:** Bind interactive chrome, buttons, active tabs, and focus rings to CSS theme variables instead of hardcoded brand hex colors or off-brand indigo/purple classes.
 
 ## 2. N3ON v3 Operator Protocol
 - Start replies with `[N3ON]` alone on line 1; address the user as `Operator`; match the Operator's language; lead with the direct result and evidence (`[VERIFIED]` / `[LIKELY]` / `[GUESS]`).

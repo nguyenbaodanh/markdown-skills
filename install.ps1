@@ -42,7 +42,7 @@ function Copy-StaticFile([string]$Src, [string]$Dst) {
 }
 
 try {
-  $skills = @("n3on", "taste-skill", "unslop-anything", "project-governance")
+  $skills = @("n3on", "taste-skill", "unslop-anything", "project-governance", "agents-md")
 
   if ($Global) {
     $GlobalDir = Join-Path $HOME ".gemini\config"
@@ -55,6 +55,12 @@ try {
     }
     foreach ($skill in $skills) {
       Copy-StaticFile (Join-Path $SourceDir "skills\$skill\SKILL.md") (Join-Path $GlobalDir "skills\$skill\SKILL.md")
+      $refsDir = Join-Path $SourceDir "skills\$skill\references"
+      if (Test-Path $refsDir) {
+        Get-ChildItem -Path $refsDir -File | ForEach-Object {
+          Copy-StaticFile $_.FullName (Join-Path $GlobalDir "skills\$skill\references\$($_.Name)")
+        }
+      }
     }
     Write-Host "[markdown-skills] Global installation complete."
     return
@@ -78,6 +84,12 @@ try {
 
   foreach ($skill in $skills) {
     Copy-StaticFile (Join-Path $SourceDir "skills\$skill\SKILL.md") (Join-Path $TargetPath ".agents\skills\$skill\SKILL.md")
+    $refsDir = Join-Path $SourceDir "skills\$skill\references"
+    if (Test-Path $refsDir) {
+      Get-ChildItem -Path $refsDir -File | ForEach-Object {
+        Copy-StaticFile $_.FullName (Join-Path $TargetPath ".agents\skills\$skill\references\$($_.Name)")
+      }
+    }
   }
 
   Copy-StaticFile (Join-Path $SourceDir "workflows\plan.md") (Join-Path $TargetPath ".agents\workflows\plan.md")

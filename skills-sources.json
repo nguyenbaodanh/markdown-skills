@@ -20,6 +20,19 @@
       "upstream": null
     },
     {
+      "id": "agents-md",
+      "antigravitySkillName": "agents-md",
+      "localPath": "skills/agents-md/SKILL.md",
+      "managedBy": "upstream",
+      "reviewRequired": true,
+      "upstream": {
+        "repo": "agentsmd/agents.md",
+        "branch": "main",
+        "path": "README.md",
+        "lastSyncedSha": "pending-first-sync"
+      }
+    },
+    {
       "id": "taste-skill",
       "antigravitySkillName": "design-taste-frontend",
       "localPath": "skills/taste-skill/SKILL.md",

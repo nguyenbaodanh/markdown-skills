@@ -111,8 +111,13 @@ if [[ "$INSTALL_GLOBAL" -eq 1 ]]; then
     copy_file "$SOURCE_DIR/rules/SECURITY_COMPLIANCE.md" "$GLOBAL_DIR/rules/SECURITY_COMPLIANCE.md"
     copy_file "$SOURCE_DIR/rules/UI_UX_DESIGN_SYSTEM.md" "$GLOBAL_DIR/rules/UI_UX_DESIGN_SYSTEM.md"
   fi
-  for skill in n3on taste-skill unslop-anything project-governance; do
+  for skill in n3on taste-skill unslop-anything project-governance agents-md; do
     copy_file "$SOURCE_DIR/skills/$skill/SKILL.md" "$GLOBAL_DIR/skills/$skill/SKILL.md"
+    if [[ -d "$SOURCE_DIR/skills/$skill/references" ]]; then
+      for ref in "$SOURCE_DIR/skills/$skill/references/"*; do
+        [[ -f "$ref" ]] && copy_file "$ref" "$GLOBAL_DIR/skills/$skill/references/$(basename "$ref")"
+      done
+    fi
   done
   echo "[markdown-skills] Global installation complete."
   exit 0
@@ -136,8 +141,13 @@ else
   copy_file "$SOURCE_DIR/rules/UI_UX_DESIGN_SYSTEM.md" "$TARGET_DIR/UI_UX_DESIGN_SYSTEM.md"
 fi
 
-for skill in n3on taste-skill unslop-anything project-governance; do
+for skill in n3on taste-skill unslop-anything project-governance agents-md; do
   copy_file "$SOURCE_DIR/skills/$skill/SKILL.md" "$TARGET_DIR/.agents/skills/$skill/SKILL.md"
+  if [[ -d "$SOURCE_DIR/skills/$skill/references" ]]; then
+    for ref in "$SOURCE_DIR/skills/$skill/references/"*; do
+      [[ -f "$ref" ]] && copy_file "$ref" "$TARGET_DIR/.agents/skills/$skill/references/$(basename "$ref")"
+    done
+  fi
 done
 
 copy_file "$SOURCE_DIR/workflows/plan.md" "$TARGET_DIR/.agents/workflows/plan.md"
