@@ -67,6 +67,7 @@ Use Neon for planning and final review, Helium for scoped implementation.
 In environments configured for them, the routing names are `gemini-4-neon`
 and `gemini-helium`. Otherwise apply the roles with the available model.
 When collaborating across **AI Studio** and **Antigravity**: keep `/plan` & read-only audits on AI Studio (never run `verify:full` or touch lockfiles there), and execute `/code`, `verify:step`, full test suites, builds, and releases on Antigravity/local VM.
+When delegating to **ChatGPT / Codex** or **Dot**, honor the Operator's selected runner, model, and permissions; transfer work with the portable packet in `HANDOFF.md#plan-handoff` and verify returned diffs and real exit codes.
 Delegate only when authorized. Separate independent assignments by
 `TARGET_FILES`, `CONTRACTS` and `VERIFICATION`. Personally verify the result.
 

@@ -100,3 +100,13 @@ read: AGENTS.md
 ### Antigravity
 - Automatically discovers `AGENTS.md` and `GEMINI.md` hierarchically from the working directory up to the repository root (no extra config required).
 - Per-file rule cap: `24,000` bytes (`24 KB`). Keep `AGENTS.md` compact and link out to detailed docs via repo-relative paths.
+
+### ChatGPT / Codex
+- Codex natively discovers `AGENTS.md` hierarchically along the directory tree from the repo root to the working directory.
+- A chat session without checkout access can only review a plan handoff packet (`HANDOFF.md#plan-handoff`), never claim disk verification, edits, or test runs.
+- For execution, point an authorized Codex task at the exact repo, branch, and patch; require it to confirm the revision and `STEP` before editing and return the diff plus real exit codes.
+
+### Dot
+- Explicitly state whether the task requires a connected device or can run on Dot cloud.
+- Before relying on Dot cloud, verify checkout presence, local changes, required toolchain, and Git CLI transport; connector access is not proof of CLI `pull`/`push`.
+- Keep native delegation separate from launching a distinct Work/Codex task; do not silently switch the authorized model, environment, quota, or billing path. One owner integrates shared files and runs gates on the combined diff.
