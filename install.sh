@@ -111,7 +111,7 @@ if [[ "$INSTALL_GLOBAL" -eq 1 ]]; then
     copy_file "$SOURCE_DIR/rules/SECURITY_COMPLIANCE.md" "$GLOBAL_DIR/rules/SECURITY_COMPLIANCE.md"
     copy_file "$SOURCE_DIR/rules/UI_UX_DESIGN_SYSTEM.md" "$GLOBAL_DIR/rules/UI_UX_DESIGN_SYSTEM.md"
   fi
-  for skill in n3on taste-skill unslop-anything project-governance agents-md; do
+  for skill in n3on taste-skill unslop-anything project-governance agents-md frontend-design ui-ux-pro-max impeccable ui-visual-designer; do
     copy_file "$SOURCE_DIR/skills/$skill/SKILL.md" "$GLOBAL_DIR/skills/$skill/SKILL.md"
     if [[ -d "$SOURCE_DIR/skills/$skill/references" ]]; then
       for ref in "$SOURCE_DIR/skills/$skill/references/"*; do
@@ -141,7 +141,7 @@ else
   copy_file "$SOURCE_DIR/rules/UI_UX_DESIGN_SYSTEM.md" "$TARGET_DIR/UI_UX_DESIGN_SYSTEM.md"
 fi
 
-for skill in n3on taste-skill unslop-anything project-governance agents-md; do
+for skill in n3on taste-skill unslop-anything project-governance agents-md frontend-design ui-ux-pro-max impeccable ui-visual-designer; do
   copy_file "$SOURCE_DIR/skills/$skill/SKILL.md" "$TARGET_DIR/.agents/skills/$skill/SKILL.md"
   if [[ -d "$SOURCE_DIR/skills/$skill/references" ]]; then
     for ref in "$SOURCE_DIR/skills/$skill/references/"*; do

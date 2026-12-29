@@ -52,6 +52,53 @@
         "path": "skills/unslop-anything/SKILL.md",
         "lastSyncedSha": "baa243aa0c06107a62e54c32210112e49b1eab4e"
       }
+    },
+    {
+      "id": "frontend-design",
+      "antigravitySkillName": "frontend-design",
+      "localPath": "skills/frontend-design/SKILL.md",
+      "managedBy": "upstream",
+      "reviewRequired": true,
+      "upstream": {
+        "repo": "anthropics/skills",
+        "branch": "main",
+        "path": "skills/frontend-design/SKILL.md",
+        "lastSyncedSha": "719bc4d770751e89b8937629f83a2f87bcdef070"
+      }
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "antigravitySkillName": "ui-ux-pro-max",
+      "localPath": "skills/ui-ux-pro-max/SKILL.md",
+      "managedBy": "upstream",
+      "reviewRequired": true,
+      "upstream": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "branch": "main",
+        "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+        "lastSyncedSha": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6"
+      }
+    },
+    {
+      "id": "impeccable",
+      "antigravitySkillName": "impeccable",
+      "localPath": "skills/impeccable/SKILL.md",
+      "managedBy": "upstream",
+      "reviewRequired": true,
+      "upstream": {
+        "repo": "pbakaus/impeccable",
+        "branch": "main",
+        "path": ".gemini/skills/impeccable/SKILL.md",
+        "lastSyncedSha": "814eac1833422d0d17069e36d81cffcf32acd73e"
+      }
+    },
+    {
+      "id": "ui-visual-designer",
+      "antigravitySkillName": "ui-visual-designer",
+      "localPath": "skills/ui-visual-designer/SKILL.md",
+      "managedBy": "self",
+      "reviewRequired": false,
+      "upstream": null
     }
   ]
 }

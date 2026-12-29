@@ -42,7 +42,7 @@ function Copy-StaticFile([string]$Src, [string]$Dst) {
 }
 
 try {
-  $skills = @("n3on", "taste-skill", "unslop-anything", "project-governance", "agents-md")
+  $skills = @("n3on", "taste-skill", "unslop-anything", "project-governance", "agents-md", "frontend-design", "ui-ux-pro-max", "impeccable", "ui-visual-designer")
 
   if ($Global) {
     $GlobalDir = Join-Path $HOME ".gemini\config"

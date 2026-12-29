@@ -19,7 +19,11 @@ markdown-skills/
 │   ├── agents-md/SKILL.md             # Chuẩn mở agentsmd/agents.md (root + nested closest-file-wins)
 │   ├── n3on/SKILL.md                  # Giao thức N3ON v3 (/plan, /code, /fix, /audit, báo cáo 4 mục)
 │   ├── taste-skill/SKILL.md           # Taste Skill v2.6
-│   └── unslop-anything/SKILL.md       # Unslop-Anything v4.0
+│   ├── unslop-anything/SKILL.md       # Unslop-Anything v4.0
+│   ├── frontend-design/SKILL.md       # Anthropic Frontend Design (distinctive UI & typography)
+│   ├── ui-ux-pro-max/SKILL.md         # UI/UX Pro Max (palettes, font pairings, 23 stacks)
+│   ├── impeccable/SKILL.md            # Impeccable (design critique, polish, audit & craft-floor)
+│   └── ui-visual-designer/SKILL.md    # AI Studio ↔ Antigravity token-bound visual/SVG/WebP pipeline
 ├── workflows/
 │   ├── plan.md                        # Luồng /plan (Architect — Execution Blueprint)
 │   └── code.md                        # Luồng /code (Worker — thực thi & báo cáo 4 mục)
