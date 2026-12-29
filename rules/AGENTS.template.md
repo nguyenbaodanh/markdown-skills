@@ -15,7 +15,7 @@
 - **Bàn giao liên tài khoản:** Lưu kế hoạch dở vào `HANDOFF.md` (tuyệt đối không ghi secret/token).
 - **Chọn nơi nhận kế hoạch:** Dùng [mẫu bàn giao kế hoạch](HANDOFF.md#plan-handoff) cho Antigravity, ChatGPT/Codex hoặc Dot. Bên nhận đối chiếu checkout, phạm vi và quyền trước khi tiếp tục; đọc được kế hoạch không phải là quyền thực thi.
 - **Phối hợp 2 công cụ (AI Studio `/plan` ↔ Antigravity `/code`):**
-  - *AI Studio (Architect / Read-Only):* chỉ phân tích, kiểm chứng symbol/path trực tiếp trên disk (`[VERIFIED]`), xuất Blueprint có `OUT_OF_SCOPE` và mỗi STEP `≤ 4` tệp; **cấm chạy `verify:full`/`verify:all`/build nặng** trong sandbox web và **cấm commit lockfile (`package-lock.json`)**.
+  - *AI Studio (Architect / Read-Only):* chỉ phân tích, kiểm chứng symbol/path trực tiếp trên disk (`[VERIFIED]`), xuất Blueprint có `OUT_OF_SCOPE` theo workflow `/plan`: kế hoạch lớn bắt buộc chia **PHASE → STEP**, mỗi STEP **`≤ 4` tệp** (cấm sửa hàng loạt `> 4` tệp trong 1 lượt) và có tiêu chí hoàn thành cùng checkpoint kiểm thử; **cấm chạy `verify:full`, `verify:local`, `verify:release`, `audit:all`, `npm test`, `test:unit`, `test:firestore`, `build:prod`** trong sandbox web (chỉ dùng `npm run verify:step` hoặc `npm run lint` nếu thật sự cần) và **cấm commit lockfile (`package-lock.json`)**.
   - *Antigravity (Worker / Release VM):* bắt buộc chạy **`STEP 0 Preflight`** (kiểm tra git/version + đối chiếu 100% path/type/export của Blueprint với code thật) trước khi sửa mã, chạy cổng nhanh (`npm run verify:step` hoặc `npm run lint`) đạt exit `0` sau **mỗi STEP**, và chạy full release gate 1 lần sau STEP cuối.
 - **Báo cáo 4 mục sau mỗi đợt sửa:**
   1. Tệp đã tạo/sửa;

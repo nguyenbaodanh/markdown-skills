@@ -7,7 +7,7 @@ Follow [N3ON v3](.agents/skills/n3on/SKILL.md) for all command modes, including 
 ## Two-Tier Orchestration (Neon + Helium · AI Studio ↔ Antigravity)
 - **`/plan` (`gemini-4-neon` — Coordinator / Principal Architect):**
   - Verify real paths, types, and exported symbols on disk before emitting an executable **Execution Blueprint** containing: `ARCHITECTURE`, `TARGET_FILES`, `OUT_OF_SCOPE`, `CONTRACTS`, `WORKER_TASKS` (`<= 4` files/STEP with per-step verification), and `VERIFICATION`.
-  - Do NOT write full implementation code, touch lockfiles (`package-lock.json`), or run heavy `verify:full` suites inside `/plan` or AI Studio browser sandboxes.
+  - Do NOT write full implementation code, edit `> 4` files in one turn, touch lockfiles (`package-lock.json`), or run heavy suites (`verify:full`, `verify:local`, `verify:release`, `audit:all`, `npm test`, `test:unit`, `test:firestore`, `build:prod`) inside `/plan` or AI Studio browser sandboxes. Split large plans into **PHASE → STEP** (`<= 4` files/STEP).
 - **`/code` (`gemini-helium` — High-Speed Worker on Antigravity/Local VM):**
   - Run **`STEP 0 Preflight`** first (git/version parity + cross-check 100% of Blueprint paths/types/exports against real files on disk).
   - Execute one atomic STEP at a time with zero `TODO`, zero placeholders, and zero unapproved refactors; run targeted tests + fast per-step gate (`verify:step` / `lint`, exit `0`) after **every STEP** before advancing.
