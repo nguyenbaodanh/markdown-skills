@@ -23,14 +23,9 @@
       "id": "agents-md",
       "antigravitySkillName": "agents-md",
       "localPath": "skills/agents-md/SKILL.md",
-      "managedBy": "upstream",
-      "reviewRequired": true,
-      "upstream": {
-        "repo": "agentsmd/agents.md",
-        "branch": "main",
-        "path": "README.md",
-        "lastSyncedSha": "pending-first-sync"
-      }
+      "managedBy": "self",
+      "reviewRequired": false,
+      "upstream": null
     },
     {
       "id": "taste-skill",
@@ -55,7 +50,7 @@
         "repo": "erkamyaman/unslop-anything",
         "branch": "main",
         "path": "skills/unslop-anything/SKILL.md",
-        "lastSyncedSha": "dd267caed6730cc39d7a486e5f464430892e1c15"
+        "lastSyncedSha": "baa243aa0c06107a62e54c32210112e49b1eab4e"
       }
     }
   ]
